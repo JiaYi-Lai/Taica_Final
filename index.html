@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102e39" />
+    <title>霧港的第十三聲鐘 ｜ 命運之外</title>
+  </head>
+  <body>
+    <div id="world" aria-hidden="true"></div>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <span data-icon="compass"></span>命運之外<small>BEYOND FATE</small>
+        </div>
+        <div class="tools">
+          <button
+            class="sound"
+            id="music"
+            aria-pressed="true"
+            aria-label="背景音樂"
+          >
+            <span data-icon="note"></span>音樂
+          </button>
+          <button
+            class="sound"
+            id="effects"
+            aria-pressed="true"
+            aria-label="遊戲音效"
+          >
+            <span data-icon="speaker"></span>音效
+          </button>
+          <button id="mode"></button
+          ><button class="reset">
+            <span data-icon="reset"></span>重新開始
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="banner">
+        <div class="eyebrow" id="chapter"></div>
+        <h1>霧港的第十三聲鐘</h1>
+      </section>
+      <div class="layout">
+        <aside>
+          <details id="status">
+            <summary>
+              <span data-icon="user"></span><span id="identity"></span
+              ><span id="compact"></span><span class="journal">手記</span>
+            </summary>
+            <div class="inside">
+              <div class="row">
+                <strong id="name"></strong
+                ><button id="edit"><span data-icon="pen"></span>設定</button>
+              </div>
+              <div id="role"></div>
+              <div class="row stat">生命值 <b id="hp"></b></div>
+              <div id="health"></div>
+              <div class="row stat">行動回合 <b id="turn"></b></div>
+              <div id="progress"></div>
+              <div id="skills"></div>
+              <h3>當前目標</h3>
+              <div id="objective"></div>
+              <h3><span data-icon="bag"></span>隨身物品</h3>
+              <div id="items"></div>
+              <div id="friends" hidden>
+                <h3>同行與羈絆</h3>
+                <div id="bonds"></div>
+              </div>
+              <h3><span data-icon="search"></span>已知線索</h3>
+              <div id="clues"></div>
+            </div>
+          </details>
+        </aside>
+        <section class="play">
+          <article>
+            <div class="row">
+              <h2 id="scene" tabindex="-1"></h2>
+              <span id="location"></span>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p id="story"></p>
+              <div id="result"></div>
+            </div>
+            <div id="ending" hidden>
+              <h3>關鍵行動</h3>
+              <div id="recap"></div>
+              <p id="final"></p>
+              <button class="reset primary">重新開始</button>
+            </div>
+            <div id="actions">
+              <details id="conversation" hidden>
+                <summary id="question"></summary>
+                <p id="answer"></p>
+              </details>
+              <button type="button" id="discovery" hidden></button>
+              <div class="divider">選擇行動</div>
+              <div id="choices"></div>
+            </div>
+            <div id="notice" role="status" aria-live="polite"></div>
+          </article>
+          <details id="log">
+            <summary>
+              <span data-icon="book"></span>冒險紀錄 <span id="total"></span>
+            </summary>
+            <div id="history">尚無行動紀錄。</div>
+          </details>
+          <footer>進度僅保留在本頁，重新整理後將重新開始。</footer>
+        </section>
+      </div>
+    </main>
+    <dialog id="roll" aria-labelledby="roll-title">
+      <div id="roll-title"></div>
+      <svg viewBox="-120 -120 240 240" aria-hidden="true" id="die"></svg>
+      <div id="roll-score" role="status"></div>
+      <button id="skip" type="button">略過動畫</button>
+    </dialog>
+    <dialog id="settings">
+      <form id="character">
+        <h2>角色設定</h2>
+        <label
+          >故事篇幅<select id="edition">
+            <option value="long">長篇 · 四章冒險與隱藏路線</option>
+            <option value="short">短篇 · 霧港一夜（最多 10 回合）</option>
+          </select></label
+        >
+        <label
+          >暱稱<select id="nickname">
+            <option>無名</option>
+            <option>林望</option>
+            <option>江遙</option>
+            <option>顧潮</option>
+            <option>余燈</option>
+            <option>沈岸</option>
+          </select></label
+        ><label>職業<select id="profession"></select></label>
+        <p>首次行動後，角色設定將鎖定。</p>
+        <div class="tools">
+          <button type="button" id="cancel">取消</button
+          ><button class="primary">儲存設定</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="info">
+      <h2>遊玩說明</h2>
+      <p id="about"></p>
+      <p>
+        長篇主線約 25–30
+        輪，隱藏路線可提早結局或延長冒險。停鐘或第六輪結束後進入舊城。短篇最多
+        10 輪，可在角色設定切換。風險行動擲 D20，加上職業加成達 11
+        即成功，失敗扣 1 點生命。受傷時可選「使用繃帶」花一輪恢復最多 2
+        點生命。音樂和音效會在首次行動後播放，可在頁首分別開關。
+      </p>
+      <button id="close" class="primary">繼續冒險</button>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
